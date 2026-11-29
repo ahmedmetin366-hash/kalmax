@@ -22,6 +22,22 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+      - name: Uygulama Simgesini Guncelle
+        run: |
+          ICON=""
+          for f in logo.svg www/logo.svg icon.png www/icon.png logo.png www/logo.png; do
+            if [ -f "$f" ]; then
+              ICON="$f"
+              break
+            fi
+          done
+          if [ -n "$ICON" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp "$ICON" "$dir/ic_launcher.png"
+              cp "$ICON" "$dir/ic_launcher_round.png"
+              cp "$ICON" "$dir/ic_launcher_foreground.png"
+            done
+          fi
       - name: Debug APK Derle
         run: |
           cd android
