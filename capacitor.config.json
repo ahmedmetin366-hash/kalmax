@@ -1,0 +1,11 @@
+{
+  "appId": "com.calmax.takvim",
+  "appName": "calmax",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#1A73E8"
+    }
+  }
+}

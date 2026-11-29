@@ -1,0 +1,16 @@
+{
+  "name": "calmax",
+  "version": "1.0.0",
+  "description": "calmax - G\u00fcnl\u00fck ve Haftal\u0131k Program Takvimi",
+  "scripts": {
+    "build:apk": "npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}

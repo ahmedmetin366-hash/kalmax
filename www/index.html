@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a73e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="calmax">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iNDgiIHk9IjQwIiB3aWR0aD0iNDE2IiBoZWlnaHQ9IjQzMiIgcng9IjcyIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik00OCAxMTIgQzQ4IDcyLjIgODAuMiA0MCAxMjAgNDAgTDM5MiA0MCBDNDMxLjggNDAgNDY0IDcyLjIgNDY0IDExMiBMNDY0IDE4OCBMNDggMTg4IFoiIGZpbGw9IiMxZDYzZWQiLz4KICA8cGF0aCBkPSJNMTY0IDMxNiBMMjIyIDM3NCBMMzUwIDI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ2M2VkIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iNDgiIHk9IjQwIiB3aWR0aD0iNDE2IiBoZWlnaHQ9IjQzMiIgcng9IjcyIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik00OCAxMTIgQzQ4IDcyLjIgODAuMiA0MCAxMjAgNDAgTDM5MiA0MCBDNDMxLjggNDAgNDY0IDcyLjIgNDY0IDExMiBMNDY0IDE4OCBMNDggMTg4IFoiIGZpbGw9IiMxZDYzZWQiLz4KICA8cGF0aCBkPSJNMTY0IDMxNiBMMjIyIDM3NCBMMzUwIDI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ2M2VkIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+">
+  <title>calmax - Günlük ve Haftalık Program</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --bg-sub: #f8f9fa;
+      --text-main: #3c4043;
+      --text-muted: #70757a;
+      --border-color: #dadce0;
+    }
+    body.dark {
+      --bg-main: #121417;
+      --bg-sub: #1c1f24;
+      --text-main: #e8eaed;
+      --text-muted: #9aa0a6;
+      --border-color: #2d3138;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overscroll-behavior-y: none;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .themed-bg { background-color: var(--bg-main); }
+    .themed-sub { background-color: var(--bg-sub); }
+    .themed-text { color: var(--text-main); }
+    .themed-muted { color: var(--text-muted); }
+    .themed-border { border-color: var(--border-color); }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 4px; }
+  </style>
+</head>
+<body class="h-dvh flex flex-col overflow-hidden select-none">
+
+  <!-- ÜST BAR -->
+  <header class="flex items-center justify-between px-3 sm:px-4 py-2 border-b themed-border themed-bg h-16 shrink-0">
+    <div class="flex items-center space-x-2 min-w-0">
+      <button id="btnToggleSidebar" class="p-2 hover:bg-black/5 rounded-full themed-muted shrink-0">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div class="flex items-center space-x-2 shrink-0">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iNDgiIHk9IjQwIiB3aWR0aD0iNDE2IiBoZWlnaHQ9IjQzMiIgcng9IjcyIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik00OCAxMTIgQzQ4IDcyLjIgODAuMiA0MCAxMjAgNDAgTDM5MiA0MCBDNDMxLjggNDAgNDY0IDcyLjIgNDY0IDExMiBMNDY0IDE4OCBMNDggMTg4IFoiIGZpbGw9IiMxZDYzZWQiLz4KICA8cGF0aCBkPSJNMTY0IDMxNiBMMjIyIDM3NCBMMzUwIDI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ2M2VkIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+" alt="calmax Logo" class="w-8 h-8 sm:w-9 sm:h-9 object-contain rounded-lg border themed-border">
+        <span class="text-lg sm:text-xl font-medium themed-text tracking-tight hidden sm:inline">calmax</span>
+      </div>
+
+      <div class="flex items-center space-x-1 ml-1 sm:ml-4 min-w-0">
+        <button id="btnToday" class="px-2.5 sm:px-4 py-1.5 border themed-border text-xs sm:text-sm font-medium rounded-md hover:bg-black/5 transition shrink-0">
+          Bugün
+        </button>
+        <button id="btnPrev" class="p-1.5 rounded-full hover:bg-black/5 themed-muted shrink-0">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button id="btnNext" class="p-1.5 rounded-full hover:bg-black/5 themed-muted shrink-0">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+        <span id="currentDateTitle" class="text-sm sm:text-lg font-medium themed-text ml-1 sm:ml-2 truncate">...</span>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+      <button id="btnDarkMode" title="Karanlık Mod" class="p-2 rounded-full hover:bg-black/5 themed-muted">
+        <i data-lucide="moon" class="w-4 h-4"></i>
+      </button>
+      <button id="btnNotificationPermission" title="Bildirim İzni" class="flex items-center space-x-1 px-2.5 py-1.5 bg-[#e8f0fe] text-xs font-medium rounded-full text-[#1a73e8] transition">
+        <i data-lucide="bell" class="w-4 h-4"></i>
+        <span class="hidden md:inline">Bildirim</span>
+      </button>
+      <div class="inline-flex rounded-md border themed-border p-0.5 themed-sub">
+        <button id="btnViewDay" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded transition">Gün</button>
+        <button id="btnViewWeek" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded transition bg-white shadow-sm text-[#1a73e8]">Hafta</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK -->
+  <div class="flex flex-1 overflow-hidden relative">
+
+    <!-- SOL ÇEKMECE MENÜ -->
+    <aside id="sidebarPanel" class="hidden fixed lg:static inset-y-16 lg:inset-auto left-0 z-40 w-68 border-r themed-border p-4 flex-col space-y-5 shrink-0 lg:flex themed-bg shadow-xl lg:shadow-none h-[calc(100dvh-4rem)] lg:h-auto overflow-y-auto">
+      <button id="btnCreateEvent" class="flex items-center space-x-3 px-5 py-3 themed-bg hover:bg-black/5 border themed-border rounded-full shadow-md transition-all themed-text font-medium text-sm self-start">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iNDgiIHk9IjQwIiB3aWR0aD0iNDE2IiBoZWlnaHQ9IjQzMiIgcng9IjcyIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik00OCAxMTIgQzQ4IDcyLjIgODAuMiA0MCAxMjAgNDAgTDM5MiA0MCBDNDMxLjggNDAgNDY0IDcyLjIgNDY0IDExMiBMNDY0IDE4OCBMNDggMTg4IFoiIGZpbGw9IiMxZDYzZWQiLz4KICA8cGF0aCBkPSJNMTY0IDMxNiBMMjIyIDM3NCBMMzUwIDI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ2M2VkIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+" alt="Oluştur" class="w-5 h-5 object-contain rounded">
+        <span>Yeni Program Ekle</span>
+      </button>
+
+      <!-- Mini Ay Takvimi -->
+      <div>
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span id="miniMonthYear" class="text-sm font-medium themed-text">...</span>
+          <div class="flex space-x-1">
+            <button id="miniPrev" class="p-1 hover:bg-black/5 rounded-full themed-muted"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button id="miniNext" class="p-1 hover:bg-black/5 rounded-full themed-muted"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-7 gap-y-1 text-center text-xs font-medium themed-muted mb-1">
+          <div>Pt</div><div>Sa</div><div>Çar</div><div>Per</div><div>Cum</div><div>Cmt</div><div>Paz</div>
+        </div>
+        <div id="miniDaysGrid" class="grid grid-cols-7 gap-y-1 text-center text-xs themed-text"></div>
+      </div>
+
+      <!-- Bugünkü Özet & Tamamlananlar -->
+      <div class="border-t themed-border pt-3">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-semibold themed-muted uppercase tracking-wider">Bugünkü Program</h3>
+          <span id="todayProgressBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#e8f0fe] text-[#1a73e8]">0/0</span>
+        </div>
+        <div id="todaySummaryList" class="space-y-2 max-h-40 overflow-y-auto custom-scrollbar text-sm"></div>
+      </div>
+
+      <!-- Yedekleme & Gizlilik -->
+      <div class="border-t themed-border pt-3 space-y-2 text-xs">
+        <h3 class="text-xs font-semibold themed-muted uppercase tracking-wider">Veri & Ayarlar</h3>
+        <div class="flex space-x-2">
+          <button id="btnExportData" class="flex-1 py-1.5 px-2 border themed-border rounded hover:bg-black/5 font-medium">Yedek Al</button>
+          <label class="flex-1 py-1.5 px-2 border themed-border rounded hover:bg-black/5 font-medium text-center cursor-pointer">
+            Yükle
+            <input type="file" id="inputImportData" accept=".json" class="hidden">
+          </label>
+        </div>
+        <button id="btnPrivacyPolicy" class="w-full text-left py-1.5 px-2 themed-muted hover:underline flex items-center space-x-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Gizlilik Politikası ve Hakkında</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- TAKVİM GÖRÜNÜMÜ -->
+    <main class="flex-1 flex flex-col overflow-hidden themed-bg min-w-0">
+      <div id="calendarHeader" class="grid grid-cols-8 border-b themed-border themed-bg shrink-0 text-center select-none">
+        <div class="border-r themed-border flex items-end justify-center pb-2 text-[10px] themed-muted font-medium h-14">
+          GMT+03
+        </div>
+        <div id="headerDaysContainer" class="col-span-7 grid grid-cols-7"></div>
+      </div>
+
+      <div id="calendarGridBody" class="flex-1 overflow-y-auto custom-scrollbar relative">
+        <div class="grid grid-cols-8 relative" style="height: 1440px;">
+          <div class="border-r themed-border themed-bg relative col-span-1 z-10">
+            <div id="hourLabels" class="absolute inset-0"></div>
+          </div>
+
+          <div id="gridColumns" class="col-span-7 grid grid-cols-7 relative h-full">
+            <div id="hourGridLines" class="absolute inset-0 pointer-events-none"></div>
+            <div id="dayColumnsContainer" class="absolute inset-0 grid grid-cols-7 h-full"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- MOBİL FAB -->
+    <button id="btnMobileFab" aria-label="Yeni Etkinlik Ekle" class="lg:hidden fixed bottom-5 right-5 z-30 w-14 h-14 rounded-2xl themed-bg border themed-border shadow-xl flex items-center justify-center active:scale-95 transition">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iNDgiIHk9IjQwIiB3aWR0aD0iNDE2IiBoZWlnaHQ9IjQzMiIgcng9IjcyIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik00OCAxMTIgQzQ4IDcyLjIgODAuMiA0MCAxMjAgNDAgTDM5MiA0MCBDNDMxLjggNDAgNDY0IDcyLjIgNDY0IDExMiBMNDY0IDE4OCBMNDggMTg4IFoiIGZpbGw9IiMxZDYzZWQiLz4KICA8cGF0aCBkPSJNMTY0IDMxNiBMMjIyIDM3NCBMMzUwIDI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ2M2VkIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+" alt="Ekle" class="w-8 h-8 object-contain rounded-lg">
+    </button>
+  </div>
+
+  <!-- ETKİNLİK MODALI -->
+  <div id="eventModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="themed-bg rounded-t-2xl sm:rounded-lg shadow-2xl w-full max-w-md border themed-border overflow-hidden max-h-[92dvh] overflow-y-auto">
+      <div class="themed-sub px-4 py-3 flex items-center justify-between border-b themed-border">
+        <div class="flex items-center space-x-2">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iNDgiIHk9IjQwIiB3aWR0aD0iNDE2IiBoZWlnaHQ9IjQzMiIgcng9IjcyIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik00OCAxMTIgQzQ4IDcyLjIgODAuMiA0MCAxMjAgNDAgTDM5MiA0MCBDNDMxLjggNDAgNDY0IDcyLjIgNDY0IDExMiBMNDY0IDE4OCBMNDggMTg4IFoiIGZpbGw9IiMxZDYzZWQiLz4KICA8cGF0aCBkPSJNMTY0IDMxNiBMMjIyIDM3NCBMMzUwIDI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ2M2VkIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+" alt="calmax Logo" class="w-6 h-6 object-contain rounded">
+          <span id="modalTitle" class="text-sm font-medium themed-text">Yeni Program</span>
+        </div>
+        <button id="btnCloseModal" class="p-1 hover:bg-black/5 rounded-full themed-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="eventForm" class="p-5 space-y-4">
+        <input type="hidden" id="eventId">
+        <div>
+          <input type="text" id="eventTitleInput" required placeholder="Etkinlik veya ders/iş başlığı"
+                 class="w-full text-lg bg-transparent border-b-2 themed-border focus:border-[#1a73e8] outline-none py-1 themed-text font-medium">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <label class="block text-xs font-semibold themed-muted mb-1">Tarih</label>
+            <input type="date" id="eventDateInput" required class="w-full bg-transparent border themed-border rounded px-2.5 py-1.5 focus:outline-[#1a73e8]">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold themed-muted mb-1">Saat</label>
+            <input type="time" id="eventTimeInput" required class="w-full bg-transparent border themed-border rounded px-2.5 py-1.5 focus:outline-[#1a73e8]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <label class="block text-xs font-semibold themed-muted mb-1">Süre</label>
+            <select id="eventDurationInput" class="w-full themed-bg border themed-border rounded px-2.5 py-1.5 focus:outline-[#1a73e8]">
+              <option value="30">30 dakika</option>
+              <option value="60" selected>1 saat</option>
+              <option value="90">1.5 saat</option>
+              <option value="120">2 saat</option>
+              <option value="180">3 saat</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold themed-muted mb-1">Hatırlatma</label>
+            <select id="eventReminderInput" class="w-full themed-bg border themed-border rounded px-2.5 py-1.5 focus:outline-[#1a73e8]">
+              <option value="0">Tam zamanında</option>
+              <option value="5">5 dakika önce</option>
+              <option value="15" selected>15 dakika önce</option>
+              <option value="30">30 dakika önce</option>
+              <option value="60">1 saat önce</option>
+              <option value="-1">Hatırlatma yok</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1 text-sm">
+          <div class="flex items-center space-x-2">
+            <input type="checkbox" id="eventRepeatWeekly" class="w-4 h-4 text-[#1a73e8] rounded">
+            <label for="eventRepeatWeekly" class="themed-text select-none">Her hafta bu gün tekrarla</label>
+          </div>
+          <div class="flex items-center space-x-2">
+            <input type="checkbox" id="eventCompleted" class="w-4 h-4 text-[#34a853] rounded">
+            <label for="eventCompleted" class="themed-text select-none">Tamamlandı olarak işaretle</label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold themed-muted mb-1.5">Renk Etiketi</label>
+          <div class="flex items-center space-x-2.5">
+            <label class="cursor-pointer"><input type="radio" name="eventColor" value="#039be5" checked class="hidden peer"><span class="block w-6 h-6 rounded-full bg-[#039be5] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-blue-600"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="eventColor" value="#34a853" class="hidden peer"><span class="block w-6 h-6 rounded-full bg-[#34a853] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-green-600"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="eventColor" value="#f4511e" class="hidden peer"><span class="block w-6 h-6 rounded-full bg-[#f4511e] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-orange-600"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="eventColor" value="#e67c73" class="hidden peer"><span class="block w-6 h-6 rounded-full bg-[#e67c73] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-red-500"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="eventColor" value="#8e24aa" class="hidden peer"><span class="block w-6 h-6 rounded-full bg-[#8e24aa] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-purple-600"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="eventColor" value="#f6bf26" class="hidden peer"><span class="block w-6 h-6 rounded-full bg-[#f6bf26] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-yellow-500"></span></label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold themed-muted mb-1">Açıklama / Not</label>
+          <textarea id="eventDescriptionInput" rows="2" placeholder="Not veya detay ekleyin..." class="w-full bg-transparent border themed-border rounded px-2.5 py-1.5 text-sm focus:outline-[#1a73e8] resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t themed-border">
+          <button type="button" id="btnDeleteEvent" class="hidden px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-500/10 rounded transition">
+            Sil
+          </button>
+          <div class="flex items-center space-x-2 ml-auto">
+            <button type="button" id="btnCancelModal" class="px-4 py-1.5 text-sm font-medium themed-muted hover:bg-black/5 rounded transition">Vazgeç</button>
+            <button type="submit" class="px-5 py-1.5 text-sm font-medium bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded shadow-sm transition">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GİZLİLİK POLİTİKASI MODALI -->
+  <div id="privacyModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="themed-bg rounded-xl shadow-2xl w-full max-w-md border themed-border p-5 space-y-3 text-sm">
+      <div class="flex items-center justify-between border-b themed-border pb-2">
+        <h3 class="font-bold text-base">calmax — Gizlilik Politikası</h3>
+        <button id="btnClosePrivacy" class="p-1 rounded-full hover:bg-black/5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="themed-muted leading-relaxed">
+        calmax kullanıcı gizliliğine tam saygı duyar. Eklediğiniz tüm günlük ve haftalık program verileri yalnızca kendi cihazınızda (yerel depolama) saklanır; hiçbir harici sunucuya gönderilmez, satılmaz veya üçüncü taraflarla paylaşılmaz.
+      </p>
+      <p class="themed-muted leading-relaxed">
+        Bildirim izni yalnızca sizin belirlediğiniz etkinlik saatlerinde cihazınızda yerel hatırlatma göstermek amacıyla kullanılır.
+      </p>
+      <div class="pt-2 text-right">
+        <button id="btnAcceptPrivacy" class="px-4 py-1.5 bg-[#1a73e8] text-white rounded font-medium">Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="notificationToast" class="hidden fixed bottom-20 lg:bottom-5 right-5 left-5 sm:left-auto z-50 themed-bg rounded-lg shadow-2xl border-l-4 border-[#1a73e8] border themed-border p-4 max-w-sm flex items-start space-x-3">
+    <div class="bg-blue-500/10 p-2 rounded-full text-[#1a73e8] shrink-0">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iNDgiIHk9IjQwIiB3aWR0aD0iNDE2IiBoZWlnaHQ9IjQzMiIgcng9IjcyIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik00OCAxMTIgQzQ4IDcyLjIgODAuMiA0MCAxMjAgNDAgTDM5MiA0MCBDNDMxLjggNDAgNDY0IDcyLjIgNDY0IDExMiBMNDY0IDE4OCBMNDggMTg4IFoiIGZpbGw9IiMxZDYzZWQiLz4KICA8cGF0aCBkPSJNMTY0IDMxNiBMMjIyIDM3NCBMMzUwIDI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ2M2VkIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+" alt="calmax Logo" class="w-6 h-6 object-contain rounded">
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold text-[#1a73e8] uppercase tracking-wider">calmax Hatırlatıcı</span>
+        <button id="btnCloseToast" class="themed-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <h4 id="toastTitle" class="text-sm font-bold themed-text mt-1 truncate">Etkinlik Başlığı</h4>
+      <p id="toastTime" class="text-xs themed-muted mt-0.5">Saat: 14:00</p>
+      <p id="toastDesc" class="text-xs themed-muted mt-1 italic truncate">Açıklama...</p>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    const LOGO_SRC = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iNDgiIHk9IjQwIiB3aWR0aD0iNDE2IiBoZWlnaHQ9IjQzMiIgcng9IjcyIiBmaWxsPSIjZjdmOWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik00OCAxMTIgQzQ4IDcyLjIgODAuMiA0MCAxMjAgNDAgTDM5MiA0MCBDNDMxLjggNDAgNDY0IDcyLjIgNDY0IDExMiBMNDY0IDE4OCBMNDggMTg4IFoiIGZpbGw9IiMxZDYzZWQiLz4KICA8cGF0aCBkPSJNMTY0IDMxNiBMMjIyIDM3NCBMMzUwIDI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ2M2VkIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+";
+
+    const LocalNotifications = window.Capacitor?.Plugins?.LocalNotifications;
+
+    async function scheduleNativeNotification(ev) {
+      if (!LocalNotifications) return;
+      try {
+        await LocalNotifications.requestPermissions();
+        const offset = parseInt(ev.reminder ?? 15);
+        if (offset === -1) return;
+
+        const [y, m, d] = ev.date.split('-').map(Number);
+        const [hh, mm] = ev.time.split(':').map(Number);
+        const triggerDate = new Date(y, m - 1, d, hh, mm - offset, 0);
+        const numericId = Math.abs(ev.id.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0)) % 2147483647;
+
+        await LocalNotifications.cancel({ notifications: [{ id: numericId }] }).catch(() => {});
+
+        if (ev.repeatWeekly) {
+          const jsDay = new Date(y, m - 1, d).getDay();
+          const capWeekday = jsDay + 1;
+          const adjHour = triggerDate.getHours();
+          const adjMin = triggerDate.getMinutes();
+          await LocalNotifications.schedule({
+            notifications: [{
+              id: numericId,
+              title: "calmax — Haftalık Program Hatırlatıcı",
+              body: `${ev.title} (${ev.time})`,
+              schedule: { on: { weekday: capWeekday, hour: adjHour, minute: adjMin }, repeats: true }
+            }]
+          });
+        } else if (triggerDate > new Date()) {
+          await LocalNotifications.schedule({
+            notifications: [{
+              id: numericId,
+              title: "calmax Hatırlatıcı",
+              body: `${ev.title} (${ev.time})`,
+              schedule: { at: triggerDate }
+            }]
+          });
+        }
+      } catch (err) {
+        console.warn("Yerel bildirim planlanamadı:", err);
+      }
+    }
+
+    async function cancelNativeNotification(evId) {
+      if (!LocalNotifications) return;
+      try {
+        const numericId = Math.abs(evId.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0)) % 2147483647;
+        await LocalNotifications.cancel({ notifications: [{ id: numericId }] });
+      } catch (e) {}
+    }
+
+    let currentView = window.innerWidth < 768 ? 'day' : 'week';
+    let selectedDate = new Date();
+    let events = JSON.parse(localStorage.getItem('calmax_events') || localStorage.getItem('calendar_events') || '[]');
+    let notifiedEventIds = new Set();
+
+    const TurkishMonths = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const TurkishDays = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+    const TurkishDaysShort = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+
+    let miniYear = selectedDate.getFullYear();
+    let miniMonth = selectedDate.getMonth();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+      }
+      syncViewButtons();
+      initTimeGrid();
+      renderCalendar();
+      renderMiniCalendar();
+      setupEventListeners();
+      checkNotificationPermissionOnLoad();
+      startReminderChecker();
+    });
+
+    function syncViewButtons() {
+      const btnDay = document.getElementById('btnViewDay');
+      const btnWeek = document.getElementById('btnViewWeek');
+      if (currentView === 'day') {
+        btnDay.className = "px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded transition bg-white shadow-sm text-[#1a73e8]";
+        btnWeek.className = "px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded transition themed-muted";
+      } else {
+        btnWeek.className = "px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded transition bg-white shadow-sm text-[#1a73e8]";
+        btnDay.className = "px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded transition themed-muted";
+      }
+    }
+
+    function initTimeGrid() {
+      const hourLabelsContainer = document.getElementById('hourLabels');
+      const hourGridLinesContainer = document.getElementById('hourGridLines');
+      hourLabelsContainer.innerHTML = '';
+      hourGridLinesContainer.innerHTML = '';
+
+      for (let h = 0; h < 24; h++) {
+        const label = document.createElement('div');
+        label.className = 'absolute text-[11px] themed-muted font-normal pr-2 text-right w-full';
+        label.style.top = `${h * 60 - 7}px`;
+        label.textContent = h === 0 ? '' : `${String(h).padStart(2, '0')}:00`;
+        hourLabelsContainer.appendChild(label);
+
+        const line = document.createElement('div');
+        line.className = 'absolute left-0 right-0 border-t themed-border';
+        line.style.top = `${h * 60}px`;
+        hourGridLinesContainer.appendChild(line);
+      }
+    }
+
+    function getWeekDays(date) {
+      const current = new Date(date);
+      const day = current.getDay();
+      const diff = current.getDate() - day + (day === 0 ? -6 : 1);
+      const monday = new Date(current.setDate(diff));
+      const days = [];
+      for (let i = 0; i < 7; i++) {
+        days.push(new Date(monday));
+        monday.setDate(monday.getDate() + 1);
+      }
+      return days;
+    }
+
+    function renderCalendar() {
+      const headerDaysContainer = document.getElementById('headerDaysContainer');
+      const dayColumnsContainer = document.getElementById('dayColumnsContainer');
+      const titleEl = document.getElementById('currentDateTitle');
+
+      headerDaysContainer.innerHTML = '';
+      dayColumnsContainer.innerHTML = '';
+
+      const today = new Date();
+
+      if (currentView === 'week') {
+        const weekDays = getWeekDays(selectedDate);
+        titleEl.textContent = `${TurkishMonths[weekDays[0].getMonth()]} ${weekDays[0].getFullYear()}`;
+        headerDaysContainer.className = "col-span-7 grid grid-cols-7";
+        dayColumnsContainer.className = "absolute inset-0 grid grid-cols-7 h-full";
+
+        weekDays.forEach((dayDate) => {
+          const isToday = dayDate.toDateString() === today.toDateString();
+          const dayHeader = document.createElement('div');
+          dayHeader.className = `flex flex-col items-center justify-center py-2 border-r themed-border ${isToday ? 'themed-sub' : ''}`;
+          dayHeader.innerHTML = `
+            <span class="text-[10px] sm:text-xs font-semibold uppercase ${isToday ? 'text-[#1a73e8]' : 'themed-muted'}">${TurkishDaysShort[dayDate.getDay()]}</span>
+            <span class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-sm sm:text-base font-medium mt-0.5 ${isToday ? 'bg-[#1a73e8] text-white' : 'themed-text'}">${dayDate.getDate()}</span>
+          `;
+          headerDaysContainer.appendChild(dayHeader);
+
+          const col = document.createElement('div');
+          col.className = 'border-r themed-border relative h-full cursor-pointer';
+          col.dataset.date = formatDateISO(dayDate);
+          col.addEventListener('click', (e) => {
+            if (e.target === col) {
+              const hour = Math.min(23, Math.max(0, Math.floor(e.offsetY / 60)));
+              openAddEventModal(dayDate, hour);
+            }
+          });
+          dayColumnsContainer.appendChild(col);
+        });
+      } else {
+        titleEl.textContent = `${selectedDate.getDate()} ${TurkishMonths[selectedDate.getMonth()]} ${selectedDate.getFullYear()}`;
+        headerDaysContainer.className = "col-span-7 flex items-center px-3 sm:px-4 py-2";
+        dayColumnsContainer.className = "absolute inset-0 grid grid-cols-1 h-full";
+
+        headerDaysContainer.innerHTML = `
+          <div class="flex items-center space-x-2 sm:space-x-3">
+            <span class="text-sm sm:text-lg font-bold text-[#1a73e8]">${TurkishDays[selectedDate.getDay()]}</span>
+            <span class="px-2.5 py-1 bg-[#e8f0fe] text-[#1a73e8] text-xs sm:text-sm font-semibold rounded-full">${selectedDate.getDate()} ${TurkishMonths[selectedDate.getMonth()]}</span>
+          </div>
+        `;
+
+        const col = document.createElement('div');
+        col.className = 'border-r themed-border relative h-full cursor-pointer';
+        col.dataset.date = formatDateISO(selectedDate);
+        col.addEventListener('click', (e) => {
+          if (e.target === col) {
+            const hour = Math.min(23, Math.max(0, Math.floor(e.offsetY / 60)));
+            openAddEventModal(selectedDate, hour);
+          }
+        });
+        dayColumnsContainer.appendChild(col);
+      }
+
+      renderEvents();
+      renderTodaySummary();
+    }
+
+    function renderEvents() {
+      document.querySelectorAll('.event-card').forEach(el => el.remove());
+      const columns = document.getElementById('dayColumnsContainer').children;
+
+      Array.from(columns).forEach((col) => {
+        const colDateStr = col.dataset.date;
+        const [cy, cm, cd] = colDateStr.split('-').map(Number);
+        const colDate = new Date(cy, cm - 1, cd);
+        const colDayOfWeek = colDate.getDay();
+
+        const dayEvents = events.filter(ev => {
+          if (ev.repeatWeekly) {
+            const [ey, em, ed] = ev.date.split('-').map(Number);
+            return new Date(ey, em - 1, ed).getDay() === colDayOfWeek;
+          }
+          return ev.date === colDateStr;
+        });
+
+        dayEvents.sort((a, b) => a.time.localeCompare(b.time));
+
+        dayEvents.forEach(ev => {
+          const [h, m] = ev.time.split(':').map(Number);
+          const topPos = h * 60 + m;
+          const duration = parseInt(ev.duration || 60);
+          const height = Math.max(26, duration);
+
+          const card = document.createElement('div');
+          card.className = `event-card absolute left-1 right-1 sm:right-2 p-1.5 rounded text-white shadow-sm transition overflow-hidden text-xs cursor-pointer flex flex-col justify-between ${ev.completed ? 'opacity-60 line-through' : ''}`;
+          card.style.top = `${topPos}px`;
+          card.style.height = `${height}px`;
+          card.style.backgroundColor = ev.color || '#039be5';
+          card.style.borderLeft = `3px solid rgba(0,0,0,0.25)`;
+
+          card.innerHTML = `
+            <div>
+              <div class="font-semibold truncate flex items-center space-x-1">
+                ${ev.repeatWeekly ? '<i data-lucide="refresh-cw" class="w-2.5 h-2.5 inline shrink-0"></i>' : ''}
+                <span>${ev.title}</span>
+              </div>
+              <div class="text-[10px] opacity-90">${ev.time} (${duration} dk)</div>
+            </div>
+            ${height > 40 && ev.description ? `<div class="text-[9px] opacity-80 truncate">${ev.description}</div>` : ''}
+          `;
+
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openEditEventModal(ev);
+          });
+
+          col.appendChild(card);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderMiniCalendar() {
+      const monthYearTitle = document.getElementById('miniMonthYear');
+      const daysGrid = document.getElementById('miniDaysGrid');
+      monthYearTitle.textContent = `${TurkishMonths[miniMonth]} ${miniYear}`;
+
+      daysGrid.innerHTML = '';
+      const firstDay = new Date(miniYear, miniMonth, 1);
+      let startDayIdx = firstDay.getDay() - 1;
+      if (startDayIdx < 0) startDayIdx = 6;
+
+      const daysInMonth = new Date(miniYear, miniMonth + 1, 0).getDate();
+      const today = new Date();
+
+      for (let i = 0; i < startDayIdx; i++) {
+        daysGrid.appendChild(document.createElement('div'));
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(miniYear, miniMonth, d);
+        const isToday = cellDate.toDateString() === today.toDateString();
+        const isSelected = cellDate.toDateString() === selectedDate.toDateString();
+
+        const btn = document.createElement('button');
+        btn.className = `w-7 h-7 flex items-center justify-center rounded-full text-xs font-medium mx-auto ${
+          isToday ? 'bg-[#1a73e8] text-white font-bold' :
+          isSelected ? 'bg-[#e8f0fe] text-[#1a73e8] font-semibold' : 'themed-text hover:bg-black/5'
+        }`;
+        btn.textContent = d;
+        btn.addEventListener('click', () => {
+          selectedDate = cellDate;
+          renderCalendar();
+          renderMiniCalendar();
+          if (window.innerWidth < 1024) {
+            document.getElementById('sidebarPanel').classList.add('hidden');
+          }
+        });
+        daysGrid.appendChild(btn);
+      }
+    }
+
+    function renderTodaySummary() {
+      const listContainer = document.getElementById('todaySummaryList');
+      const badge = document.getElementById('todayProgressBadge');
+      listContainer.innerHTML = '';
+
+      const today = new Date();
+      const todayStr = formatDateISO(today);
+      const todayDayOfWeek = today.getDay();
+
+      const todayEvents = events.filter(ev => {
+        if (ev.repeatWeekly) {
+          const [ey, em, ed] = ev.date.split('-').map(Number);
+          return new Date(ey, em - 1, ed).getDay() === todayDayOfWeek;
+        }
+        return ev.date === todayStr;
+      });
+
+      todayEvents.sort((a, b) => a.time.localeCompare(b.time));
+      const doneCount = todayEvents.filter(e => e.completed).length;
+      badge.textContent = `${doneCount}/${todayEvents.length}`;
+
+      if (todayEvents.length === 0) {
+        listContainer.innerHTML = `<p class="text-xs themed-muted italic">Bugün için programlanmış iş yok.</p>`;
+        return;
+      }
+
+      todayEvents.forEach(ev => {
+        const item = document.createElement('div');
+        item.className = 'p-2 rounded border themed-border themed-sub flex items-start space-x-2 cursor-pointer';
+        item.innerHTML = `
+          <div class="w-2.5 h-2.5 rounded-full mt-1 shrink-0" style="background-color: ${ev.color || '#039be5'}"></div>
+          <div class="flex-1 min-w-0">
+            <p class="font-medium text-xs themed-text truncate ${ev.completed ? 'line-through opacity-60' : ''}">${ev.title}</p>
+            <p class="text-[10px] themed-muted">${ev.time} ${ev.repeatWeekly ? '(Haftalık)' : ''}</p>
+          </div>
+        `;
+        item.addEventListener('click', () => openEditEventModal(ev));
+        listContainer.appendChild(item);
+      });
+    }
+
+    function formatDateISO(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function openAddEventModal(date, hour = 9) {
+      document.getElementById('modalTitle').textContent = 'Yeni Program Oluştur';
+      document.getElementById('eventId').value = '';
+      document.getElementById('eventTitleInput').value = '';
+      document.getElementById('eventDateInput').value = formatDateISO(date);
+      document.getElementById('eventTimeInput').value = `${String(hour).padStart(2, '0')}:00`;
+      document.getElementById('eventDurationInput').value = '60';
+      document.getElementById('eventReminderInput').value = '15';
+      document.getElementById('eventRepeatWeekly').checked = false;
+      document.getElementById('eventCompleted').checked = false;
+      document.getElementById('eventDescriptionInput').value = '';
+      document.getElementById('btnDeleteEvent').classList.add('hidden');
+      document.getElementById('eventModal').classList.remove('hidden');
+      document.getElementById('eventTitleInput').focus();
+    }
+
+    function openEditEventModal(ev) {
+      document.getElementById('modalTitle').textContent = 'Programı Düzenle';
+      document.getElementById('eventId').value = ev.id;
+      document.getElementById('eventTitleInput').value = ev.title;
+      document.getElementById('eventDateInput').value = ev.date;
+      document.getElementById('eventTimeInput').value = ev.time;
+      document.getElementById('eventDurationInput').value = ev.duration || '60';
+      document.getElementById('eventReminderInput').value = ev.reminder !== undefined ? ev.reminder : '15';
+      document.getElementById('eventRepeatWeekly').checked = !!ev.repeatWeekly;
+      document.getElementById('eventCompleted').checked = !!ev.completed;
+      document.getElementById('eventDescriptionInput').value = ev.description || '';
+
+      document.getElementsByName('eventColor').forEach(r => {
+        r.checked = r.value === ev.color;
+      });
+
+      document.getElementById('btnDeleteEvent').classList.remove('hidden');
+      document.getElementById('eventModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('eventModal').classList.add('hidden');
+    }
+
+    function checkNotificationPermissionOnLoad() {
+      const btn = document.getElementById('btnNotificationPermission');
+      if (LocalNotifications) {
+        LocalNotifications.requestPermissions().catch(() => {});
+        btn.innerHTML = `<i data-lucide="bell-ring" class="w-4 h-4"></i><span class="hidden md:inline">Yerel Bildirim Aktif</span>`;
+        lucide.createIcons();
+        return;
+      }
+      if ("Notification" in window && Notification.permission === 'granted') {
+        btn.innerHTML = `<i data-lucide="bell-ring" class="w-4 h-4"></i><span class="hidden md:inline">Bildirim Aktif</span>`;
+        lucide.createIcons();
+      }
+    }
+
+    function startReminderChecker() {
+      setInterval(() => {
+        const now = new Date();
+        const nowMinutes = now.getHours() * 60 + now.getMinutes();
+        const todayStr = formatDateISO(now);
+        const dayOfWeek = now.getDay();
+
+        events.forEach(ev => {
+          if (ev.completed) return;
+          const [ey, em, ed] = ev.date.split('-').map(Number);
+          const isToday = ev.date === todayStr || (ev.repeatWeekly && new Date(ey, em - 1, ed).getDay() === dayOfWeek);
+          if (!isToday) return;
+
+          const [h, m] = ev.time.split(':').map(Number);
+          const evMinutes = h * 60 + m;
+          const reminderOffset = parseInt(ev.reminder || 0);
+          if (reminderOffset === -1) return;
+
+          const targetMinutes = evMinutes - reminderOffset;
+          const uniqueKey = `${ev.id}-${todayStr}-${reminderOffset}`;
+          if (nowMinutes === targetMinutes && !notifiedEventIds.has(uniqueKey)) {
+            notifiedEventIds.add(uniqueKey);
+            triggerNotification(ev, reminderOffset);
+          }
+        });
+      }, 30000);
+    }
+
+    function triggerNotification(ev, offset) {
+      const text = offset === 0 ? `Etkinlik zamanı geldi!` : `${offset} dakika sonra: ${ev.title}`;
+
+      if ("Notification" in window && Notification.permission === 'granted') {
+        new Notification("calmax Hatırlatıcı", {
+          body: `${text}\nSaat: ${ev.time}`,
+          icon: LOGO_SRC
+        });
+      }
+
+      if ("vibrate" in navigator) {
+        navigator.vibrate([200, 100, 200]);
+      }
+
+      playNotificationSound();
+
+      const toast = document.getElementById('notificationToast');
+      document.getElementById('toastTitle').textContent = ev.title;
+      document.getElementById('toastTime').textContent = `${text} (${ev.time})`;
+      document.getElementById('toastDesc').textContent = ev.description || 'Program saati geldi.';
+      toast.classList.remove('hidden');
+
+      setTimeout(() => toast.classList.add('hidden'), 10000);
+    }
+
+    function playNotificationSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.setValueAtTime(880.00, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    }
+
+    function setupEventListeners() {
+      document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+        document.getElementById('sidebarPanel').classList.toggle('hidden');
+        document.getElementById('sidebarPanel').classList.toggle('flex');
+      });
+
+      document.getElementById('btnDarkMode').addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      document.getElementById('btnPrev').addEventListener('click', () => {
+        selectedDate.setDate(selectedDate.getDate() - (currentView === 'week' ? 7 : 1));
+        miniMonth = selectedDate.getMonth();
+        miniYear = selectedDate.getFullYear();
+        renderCalendar();
+        renderMiniCalendar();
+      });
+
+      document.getElementById('btnNext').addEventListener('click', () => {
+        selectedDate.setDate(selectedDate.getDate() + (currentView === 'week' ? 7 : 1));
+        miniMonth = selectedDate.getMonth();
+        miniYear = selectedDate.getFullYear();
+        renderCalendar();
+        renderMiniCalendar();
+      });
+
+      document.getElementById('btnToday').addEventListener('click', () => {
+        selectedDate = new Date();
+        miniMonth = selectedDate.getMonth();
+        miniYear = selectedDate.getFullYear();
+        renderCalendar();
+        renderMiniCalendar();
+      });
+
+      document.getElementById('btnViewDay').addEventListener('click', () => {
+        currentView = 'day';
+        syncViewButtons();
+        renderCalendar();
+      });
+
+      document.getElementById('btnViewWeek').addEventListener('click', () => {
+        currentView = 'week';
+        syncViewButtons();
+        renderCalendar();
+      });
+
+      document.getElementById('miniPrev').addEventListener('click', () => {
+        miniMonth--;
+        if (miniMonth < 0) { miniMonth = 11; miniYear--; }
+        renderMiniCalendar();
+      });
+
+      document.getElementById('miniNext').addEventListener('click', () => {
+        miniMonth++;
+        if (miniMonth > 11) { miniMonth = 0; miniYear++; }
+        renderMiniCalendar();
+      });
+
+      document.getElementById('btnCreateEvent').addEventListener('click', () => openAddEventModal(selectedDate));
+      document.getElementById('btnMobileFab').addEventListener('click', () => openAddEventModal(selectedDate));
+      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+      document.getElementById('btnCloseToast').addEventListener('click', () => document.getElementById('notificationToast').classList.add('hidden'));
+
+      document.getElementById('btnPrivacyPolicy').addEventListener('click', () => document.getElementById('privacyModal').classList.remove('hidden'));
+      document.getElementById('btnClosePrivacy').addEventListener('click', () => document.getElementById('privacyModal').classList.add('hidden'));
+      document.getElementById('btnAcceptPrivacy').addEventListener('click', () => document.getElementById('privacyModal').classList.add('hidden'));
+
+      document.getElementById('btnExportData').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(events, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `calmax-yedek-${formatDateISO(new Date())}.json`;
+        a.click();
+      });
+
+      document.getElementById('inputImportData').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              events = imported;
+              localStorage.setItem('calmax_events', JSON.stringify(events));
+              renderCalendar();
+              renderMiniCalendar();
+              alert('calmax yedeği başarıyla yüklendi.');
+            }
+          } catch (err) {
+            alert('Geçersiz yedek dosyası.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('eventForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('eventId').value;
+        const title = document.getElementById('eventTitleInput').value.trim();
+        const date = document.getElementById('eventDateInput').value;
+        const time = document.getElementById('eventTimeInput').value;
+        const duration = document.getElementById('eventDurationInput').value;
+        const reminder = document.getElementById('eventReminderInput').value;
+        const repeatWeekly = document.getElementById('eventRepeatWeekly').checked;
+        const completed = document.getElementById('eventCompleted').checked;
+        const description = document.getElementById('eventDescriptionInput').value.trim();
+        const color = document.querySelector('input[name="eventColor"]:checked').value;
+
+        let savedEvent;
+        if (id) {
+          savedEvent = { id, title, date, time, duration, reminder, repeatWeekly, completed, description, color };
+          events = events.map(ev => ev.id === id ? savedEvent : ev);
+        } else {
+          savedEvent = { id: 'ev_' + Date.now(), title, date, time, duration, reminder, repeatWeekly, completed, description, color };
+          events.push(savedEvent);
+        }
+
+        localStorage.setItem('calmax_events', JSON.stringify(events));
+        await scheduleNativeNotification(savedEvent);
+        closeModal();
+        renderCalendar();
+        renderMiniCalendar();
+      });
+
+      document.getElementById('btnDeleteEvent').addEventListener('click', async () => {
+        const id = document.getElementById('eventId').value;
+        if (id && confirm('Bu programı silmek istediğinize emin misiniz?')) {
+          events = events.filter(ev => ev.id !== id);
+          localStorage.setItem('calmax_events', JSON.stringify(events));
+          await cancelNativeNotification(id);
+          closeModal();
+          renderCalendar();
+          renderMiniCalendar();
+        }
+      });
+
+      document.getElementById('btnNotificationPermission').addEventListener('click', async () => {
+        if (LocalNotifications) {
+          await LocalNotifications.requestPermissions();
+          checkNotificationPermissionOnLoad();
+          alert('calmax yerel cihaz bildirimleri etkinleştirildi.');
+          return;
+        }
+        if (!("Notification" in window)) return;
+        Notification.requestPermission().then(() => {
+          checkNotificationPermissionOnLoad();
+        });
+      });
+    }
+  </script>
+</body>
+</html>
